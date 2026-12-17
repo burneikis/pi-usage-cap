@@ -12,6 +12,8 @@ Cap how much one pi session may use.
 /cap off           clear
 ```
 
+![Caps in use: progress in the footer](docs/screenshots/01-progress.png)
+
 ## Budgets stop, ceilings hold
 
 - **Budgets** (`$`, `+%`) stop the run at the next turn boundary, after the
@@ -19,12 +21,21 @@ Cap how much one pi session may use.
   kept in the editor (not sent) until you raise the cap with `/cap` or clear
   it. Then type "continue". Stopping fits here because there is nothing to
   wait for: the budget never refills on its own.
+
+  ![Budget reached, run stopped after the tool finished](docs/screenshots/03-stopped.png)
+  ![Prompt kept in the editor while over budget](docs/screenshots/04-blocked.png)
+  ![Cap raised with /cap, run continues](docs/screenshots/05-raised.png)
 - **Ceilings** (`95%5h`) hold the next model request until the window resets
   (plus a minute), then carry on. No message is added and the context is
   untouched; Esc ends the hold. Set `"onCeiling": "stop"` to stop instead.
 
+  ![Ceiling hit, holding until the 5h window resets](docs/screenshots/06-holding.png)
+
 The footer status shows progress, e.g. `cap $1.20/$5 +4/20%5h`. A warning
-appears once a budget passes `warnAt` (80%).
+appears once a budget passes `warnAt` (80%). `/cap` on its own lists each cap
+with its progress:
+
+![/cap shows progress](docs/screenshots/02-show.png)
 
 ## Where the numbers come from
 
