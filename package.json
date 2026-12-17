@@ -1,0 +1,18 @@
+{
+  "name": "pi-usage-cap",
+  "version": "0.1.0",
+  "description": "Cap how much a pi session may use: stop at a $ or plan-% budget, hold at a plan window ceiling.",
+  "keywords": [
+    "pi-package"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
