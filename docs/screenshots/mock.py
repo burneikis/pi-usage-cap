@@ -20,8 +20,8 @@ class H(BaseHTTPRequestHandler):
         st = state()
         # bump utilization per request
         st["n"] = st.get("n", 0) + 1
-        st["u5"] = st.get("u5", 40) + st.get("step5", 2)
-        st["u7"] = st.get("u7", 20) + st.get("step7", 0.5)
+        st["u5"] = min(100, st.get("u5", 40) + st.get("step5", 2))
+        st["u7"] = min(100, st.get("u7", 20) + st.get("step7", 0.5))
         json.dump(st, open(STATE, "w"))
         script = st.get("script", [])
         step = st.get("turn", 0)

@@ -7,6 +7,7 @@ Cap how much one pi session may use.
 /cap +20%          stop after the 5h plan window grew 20 points since the cap was set
 /cap +5%7d         same, weekly window
 /cap 95%5h         ceiling: at 95% of the 5h window, hold requests until it resets
+/cap 95%5h stop    same, but stop instead of holding
 /cap $5 +20% 95%5h combine them; whichever is reached first applies
 /cap               show caps and progress
 /cap off           clear
@@ -17,19 +18,25 @@ Cap how much one pi session may use.
 ## Budgets stop, ceilings hold
 
 - **Budgets** (`$`, `+%`) stop the run at the next turn boundary, after the
-  running tools finish, so nothing is cut off mid-edit. Further prompts are
-  kept in the editor (not sent) until you raise the cap with `/cap` or clear
-  it. Then type "continue". Stopping fits here because there is nothing to
-  wait for: the budget never refills on its own.
+  running tools finish, so nothing is cut off mid-edit. Sending a message
+  after the stop raises each reached cap by its original amount (`$5` becomes
+  `$10`, `+20%` becomes `+40%`) and continues; `/cap` sets any other value.
+  A prompt sent while over budget without a stop first (e.g. after lowering
+  the cap) is kept in the editor; send it again to raise and continue.
+  Stopping fits here because there is nothing to wait for: the budget never
+  refills on its own.
 
   ![Budget reached, run stopped after the tool finished](docs/screenshots/03-stopped.png)
-  ![Prompt kept in the editor while over budget](docs/screenshots/04-blocked.png)
-  ![Cap raised with /cap, run continues](docs/screenshots/05-raised.png)
+  ![Next message raises the cap and continues](docs/screenshots/04-raised.png)
 - **Ceilings** (`95%5h`) hold the next model request until the window resets
   (plus a minute), then carry on. No message is added and the context is
-  untouched; Esc ends the hold. Set `"onCeiling": "stop"` to stop instead.
+  untouched; Esc ends the hold. Add `stop` (`/cap 95%5h stop`) to stop
+  instead, for every ceiling in that `/cap`; `hold` forces holding. Without
+  either, `onCeiling` from the config decides. After a ceiling stop, sending a
+  message lifts that ceiling until the window resets.
 
   ![Ceiling hit, holding until the 5h window resets](docs/screenshots/06-holding.png)
+  ![Ceiling with stop: run stopped](docs/screenshots/07-ceiling-stop.png)
 
 The footer status shows progress, e.g. `cap $1.20/$5 +4/20%5h`. A warning
 appears once a budget passes `warnAt` (80%). `/cap` on its own lists each cap

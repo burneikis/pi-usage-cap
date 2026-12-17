@@ -7,7 +7,7 @@
 #
 # Needs: pi, tmux, python3, chromium, magick (ImageMagick), JetBrains Mono (falls back
 # to any monospace font). Usage: docs/screenshots/generate.sh [scenario...]
-# Scenarios: progress stopped holding (default: all).
+# Scenarios: progress stopped holding ceiling_stop (default: all).
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -118,12 +118,8 @@ stopped() {
   typ '/cap +10%'; wait_for 'Usage caps:'
   typ "$PROMPT"; wait_for 'Operation aborted'
   shot 03-stopped "pi - budget reached, run stopped"
-  typ 'continue'; wait_for 'to send\.'
-  shot 04-blocked "pi - prompt kept in the editor while over budget"
-  clear_editor 8
-  typ '/cap +25%'; wait_for 'Usage caps: \+0/25%'
   typ 'continue'; wait_for 'Done:'
-  shot 05-raised "pi - cap raised, run continues"
+  shot 04-raised "pi - next message raises the cap and continues"
 }
 
 holding() {
@@ -134,6 +130,16 @@ holding() {
   shot 06-holding "pi - ceiling hit, holding until the 5h window resets"
 }
 
-for s in "${@:-progress stopped holding}"; do
+ceiling_stop() {
+  state "{\"u5\": 90, \"step5\": 3, \"u7\": 30, \"step7\": 0.6, \"out\": 3000, \"script\": $SCRIPT}"
+  start 34
+  typ '/cap 95%5h stop'; wait_for 'Usage caps:'
+  typ "$PROMPT"; wait_for 'Send a message to continue anyway'
+  shot 07-ceiling-stop "pi - ceiling hit with stop, run stopped"
+  typ 'continue'; wait_for 'Done:'
+
+}
+
+for s in "${@:-progress stopped holding ceiling_stop}"; do
   for name in $s; do "$name"; done
 done
