@@ -35,8 +35,8 @@ Cap how much one pi session may use.
   either, `onCeiling` from the config decides. After a ceiling stop, sending a
   message lifts that ceiling until the window resets.
 
-  ![Ceiling hit, holding until the 5h window resets](docs/screenshots/06-holding.png)
-  ![Ceiling with stop: run stopped](docs/screenshots/07-ceiling-stop.png)
+  ![Ceiling hit, holding until the 5h window resets](docs/screenshots/05-holding.png)
+  ![Ceiling with stop: run stopped](docs/screenshots/06-ceiling-stop.png)
 
 The footer status shows progress, e.g. `cap $1.20/$5 +4/20%5h`. A warning
 appears once a budget passes `warnAt` (80%). `/cap` on its own lists each cap
@@ -53,7 +53,8 @@ with its progress:
   `anthropic-ratelimit-unified-<5h|7d>-utilization` headers (whole percents).
   They are account-wide, so `+%` budgets also count other sessions running at
   the same time. Before the first response the last reading from
-  `~/.pi/agent/usage-snapshot.json` (written by pi-status) is used, if under
+  `~/.pi/agent/usage-snapshot.json` (written by
+  [pi-status](https://github.com/burneikis/pi-status)) is used, if under
   15 minutes old. Growth survives window resets.
 
 Caps are stored in the session, so `/resume` and `/tree` restore them.
@@ -71,7 +72,7 @@ Optional `~/.pi/agent/usage-cap.json`, read at session start:
 ## Install
 
 ```
-pi install ~/Code/pi-usage-cap
+pi install git:github.com/burneikis/pi-usage-cap
 ```
 
 ## Screenshots

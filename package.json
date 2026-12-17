@@ -5,6 +5,11 @@
   "keywords": [
     "pi-package"
   ],
+  "author": "Alex Burneikis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burneikis/pi-usage-cap.git"
+  },
   "license": "MIT",
   "type": "module",
   "pi": {

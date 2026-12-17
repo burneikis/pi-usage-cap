@@ -127,7 +127,7 @@ holding() {
   start 34
   typ '/cap $10 95%5h'; wait_for 'Usage caps:'
   typ "$PROMPT"; wait_for 'Esc to stop'
-  shot 06-holding "pi - ceiling hit, holding until the 5h window resets"
+  shot 05-holding "pi - ceiling hit, holding until the 5h window resets"
 }
 
 ceiling_stop() {
@@ -135,9 +135,7 @@ ceiling_stop() {
   start 34
   typ '/cap 95%5h stop'; wait_for 'Usage caps:'
   typ "$PROMPT"; wait_for 'Send a message to continue anyway'
-  shot 07-ceiling-stop "pi - ceiling hit with stop, run stopped"
-  typ 'continue'; wait_for 'Done:'
-
+  shot 06-ceiling-stop "pi - ceiling hit with stop, run stopped"
 }
 
 for s in "${@:-progress stopped holding ceiling_stop}"; do
