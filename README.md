@@ -66,3 +66,9 @@ Optional `~/.pi/agent/usage-cap.json`, read at session start:
 ```
 pi install ~/Code/pi-usage-cap
 ```
+
+## Screenshots
+
+`docs/screenshots/generate.sh` regenerates them: it runs the real TUI in tmux
+against a fake Anthropic API (`mock.py`), so no tokens are spent and `~/.pi` is
+not touched. Needs tmux, python3, chromium and ImageMagick.
